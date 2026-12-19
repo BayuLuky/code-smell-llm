@@ -1,19 +1,3 @@
-// Copyright (c) Microsoft. All rights reserved.
-// Licensed under the MIT license. See License.txt in the repository root.
-
-package com.microsoft.tfs.core.clients.versioncontrol;
-
-import com.microsoft.tfs.core.clients.versioncontrol.soapextensions.PropertyValue;
-import com.microsoft.tfs.core.util.FileEncoding;
-import com.microsoft.tfs.util.Check;
-import com.microsoft.tfs.util.TypesafeEnum;
-
-/**
- * Contains options that affect conflict resolution.
- *
- * @since TEE-SDK-10.1
- * @threadsafety thread-compatible
- */
 public final class ResolutionOptions {
     public static class EncodingStrategy extends TypesafeEnum {
         private EncodingStrategy(final int value) {

@@ -1,29 +1,3 @@
-//
-//  ========================================================================
-//  Copyright (c) 1995-2019 Mort Bay Consulting Pty. Ltd.
-//  ------------------------------------------------------------------------
-//  All rights reserved. This program and the accompanying materials
-//  are made available under the terms of the Eclipse Public License v1.0
-//  and Apache License v2.0 which accompanies this distribution.
-//
-//      The Eclipse Public License is available at
-//      http://www.eclipse.org/legal/epl-v10.html
-//
-//      The Apache License v2.0 is available at
-//      http://www.opensource.org/licenses/apache2.0.php
-//
-//  You may elect to redistribute this code under either of these licenses.
-//  ========================================================================
-//
-
-package org.eclipse.jetty.util;
-
-/**
- * <p>ProcessorUtils provides access to runtime info about processors, that may be
- * overridden by system properties or environment variables.</p>
- * <p>This can be useful in virtualized environments where the runtime may miss
- * report the available resources.</p>
- */
 public class ProcessorUtils
 {
     public static final String AVAILABLE_PROCESSORS = "JETTY_AVAILABLE_PROCESSORS";

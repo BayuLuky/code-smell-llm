@@ -1,0 +1,6 @@
+projectKey=code-smell-llm
+serverUrl=http://localhost:9000
+serverVersion=10.4.1.88267
+dashboardUrl=http://localhost:9000/dashboard?id=code-smell-llm
+ceTaskId=44e75ce6-094a-48bb-9fdd-05b54d461c0c
+ceTaskUrl=http://localhost:9000/api/ce/task?id=44e75ce6-094a-48bb-9fdd-05b54d461c0c

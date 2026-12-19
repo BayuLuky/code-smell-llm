@@ -18,6 +18,8 @@
 #     python src\data_prep\prep_sonar_scan.py
 # =====================================================================
 
+import ast
+import re
 import sys
 import shutil
 import textwrap
@@ -35,6 +37,31 @@ MANIFEST = config.LABELS_DIR / "sonar_scan_manifest.csv"
 
 WRAPPER = "CodeSmellSample"
 
+_ANNOT = re.compile(r'@\w+(\s*\([^()]*\))?')
+
+
+def detect_unit_name(code):
+    """Nama identifier tepat sebelum '(' parameter (nama method/konstruktor).
+    Anotasi dibuang dulu agar tidak salah tangkap '(' milik anotasi."""
+    s = _ANNOT.sub('', code)
+    i = s.find('(')
+    if i < 0:
+        return WRAPPER
+    ids = re.findall(r'[A-Za-z_$][A-Za-z0-9_$]*', s[:i])
+    return ids[-1] if ids else WRAPPER
+
+
+def wrap_java(code):
+    """Bungkus unit method/konstruktor jadi unit kompilasi yang VALID.
+    - Nama kelas pembungkus = nama unit -> konstruktor jadi valid
+      (nama konstruktor harus sama dgn nama kelas), method biasa juga valid.
+    - Bila unit tak punya badan (method abstrak/interface, diakhiri ';'),
+      dibungkus sebagai 'interface' agar sah."""
+    name = detect_unit_name(code)
+    has_body = '{' in _ANNOT.sub('', code)
+    container = "class" if has_body else "interface"
+    return f"{container} {name} {{\n" + textwrap.indent(code, "    ") + "\n}\n"
+
 
 def java_parses(code):
     try:
@@ -42,6 +69,25 @@ def java_parses(code):
         return True
     except Exception:
         return False
+
+
+def python_parses(code):
+    try:
+        ast.parse(code)
+        return True
+    except Exception:
+        return False
+
+
+def wrap_python(code):
+    """Bila unit Python ber-indentasi (artinya sebuah method), beri header
+    'class _Wrapper:' tanpa mengubah indentasi mana pun -> method jadi badan
+    kelas yang valid, isi string kutip-tiga tetap utuh. Unit tingkat-modul
+    yang gagal dibiarkan apa adanya (pembungkus tak aman untuknya)."""
+    first = next((l for l in code.splitlines() if l.strip()), "")
+    if first[:1] in (" ", "\t"):
+        return "class _Wrapper:\n" + code
+    return code
 
 
 def prep():
@@ -61,15 +107,21 @@ def prep():
             if java_parses(code):
                 status = "ok"                       # sudah valid (kelas)
             else:
-                wrapped = f"public class {WRAPPER} {{\n" + \
-                          textwrap.indent(code, "    ") + "\n}\n"
+                wrapped = wrap_java(code)
                 if java_parses(wrapped):
                     code, status = wrapped, "wrapped"   # method dibungkus
                 else:
                     code, status = wrapped, "failed"    # tetap ditulis, ditandai
             outdir, ext = SCAN / "java", "java"
         else:
-            status = "ok"
+            if python_parses(code):
+                status = "ok"
+            else:
+                wrapped = wrap_python(code)
+                if python_parses(wrapped):
+                    code, status = wrapped, "wrapped"   # method ber-indentasi dibungkus
+                else:
+                    code, status = wrapped, "failed"
             outdir, ext = SCAN / "python", "py"
 
         outdir.mkdir(parents=True, exist_ok=True)
@@ -91,6 +143,16 @@ def prep():
     if (jv["status"] == "failed").any():
         print("\n[PERHATIAN] Ada sampel Java yang gagal diparse bahkan setelah dibungkus:")
         print(jv[jv["status"] == "failed"]["id"].tolist())
+
+    print("\nStatus penyiapan Python:")
+    py = man[man["language"] == "python"]
+    print(py["status"].value_counts().to_string())
+    if (py["status"] == "wrapped").any():
+        print("Dibungkus (method ber-indentasi):",
+              py[py["status"] == "wrapped"]["id"].tolist())
+    if (py["status"] == "failed").any():
+        print("[PERHATIAN] Python gagal diparse:",
+              py[py["status"] == "failed"]["id"].tolist())
     print(f"\nManifest pemetaan: {MANIFEST}")
 
 

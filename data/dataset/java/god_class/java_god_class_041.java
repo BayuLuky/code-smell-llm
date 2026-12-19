@@ -1,61 +1,3 @@
-/*******************************************************************************
- * Copyright (c) 2004 Actuate Corporation.
- * All rights reserved. This program and the accompanying materials
- * are made available under the terms of the Eclipse Public License v1.0
- * which accompanies this distribution, and is available at
- * http://www.eclipse.org/legal/epl-v10.html
- *
- * Contributors:
- *  Actuate Corporation  - initial API and implementation
- *******************************************************************************/
-package org.eclipse.birt.data.engine.api.script;
-
-import java.lang.reflect.Array;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Date;
-import java.util.Iterator;
-import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import java.util.regex.PatternSyntaxException;
-
-import org.eclipse.birt.core.data.DataTypeUtil;
-import org.eclipse.birt.core.exception.BirtException;
-import org.eclipse.birt.core.script.ICompiledScript;
-import org.eclipse.birt.core.script.JavascriptEvalUtil;
-import org.eclipse.birt.core.script.ScriptContext;
-import org.eclipse.birt.data.engine.api.BaseCompareHints;
-import org.eclipse.birt.data.engine.api.BaseCompiledExpression;
-import org.eclipse.birt.data.engine.api.BaseLogUtil;
-import org.eclipse.birt.data.engine.api.IBaseDataSetDesign;
-import org.eclipse.birt.data.engine.api.IBaseExpression;
-import org.eclipse.birt.data.engine.api.ICollectionConditionalExpression;
-import org.eclipse.birt.data.engine.api.IConditionalExpression;
-import org.eclipse.birt.data.engine.api.IDataScriptEngine;
-import org.eclipse.birt.data.engine.api.IExpressionCollection;
-import org.eclipse.birt.data.engine.api.IScriptExpression;
-import org.eclipse.birt.data.engine.api.querydefn.BaseExpression;
-import org.eclipse.birt.data.engine.api.querydefn.ConditionalExpression;
-import org.eclipse.birt.data.engine.api.querydefn.ScriptExpression;
-import org.eclipse.birt.data.engine.core.DataException;
-import org.eclipse.birt.data.engine.i18n.ResourceConstants;
-import org.mozilla.javascript.Context;
-import org.mozilla.javascript.Scriptable;
-
-
-
-
-/**
- * Static utility methods to help evaluating Javascript expressions
- *
- * Code originally in ScriptEvalUtil, moved for class to become API
- * @since 4.8
- */
 public class BaseScriptEvalUtil
 {	
 	private static Logger logger = Logger.getLogger( BaseScriptEvalUtil.class.getName( ) );
@@ -1290,4 +1232,3 @@ public class BaseScriptEvalUtil
 		}
 	}
 }
-

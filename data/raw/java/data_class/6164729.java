@@ -1,31 +1,3 @@
-/*
- * Copyright (c) 2012-2018 Red Hat, Inc.
- * This program and the accompanying materials are made
- * available under the terms of the Eclipse Public License 2.0
- * which is available at https://www.eclipse.org/legal/epl-2.0/
- *
- * SPDX-License-Identifier: EPL-2.0
- *
- * Contributors:
- *   Red Hat, Inc. - initial API and implementation
- */
-package org.eclipse.che.plugin.typescript.dto.model;
-
-import static org.eclipse.che.plugin.typescript.dto.DTOHelper.convertType;
-import static org.eclipse.che.plugin.typescript.dto.DTOHelper.convertTypeForDTS;
-
-import com.google.gson.internal.Primitives;
-import java.lang.reflect.ParameterizedType;
-import java.lang.reflect.Type;
-import java.util.List;
-import java.util.Map;
-import org.eclipse.che.dto.shared.DTO;
-
-/**
- * A field model will used for providing class generation of a DTO
- *
- * @author Florent Benoit
- */
 public class FieldAttributeModel {
 
   /** Typescript value of the type of the field */

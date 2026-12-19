@@ -1,14 +1,3 @@
-package ru.yandex.clickhouse.response;
-
-import ru.yandex.clickhouse.ClickHouseStatement;
-import ru.yandex.clickhouse.settings.ClickHouseProperties;
-
-import java.io.IOException;
-import java.io.InputStream;
-import java.sql.*;
-import java.util.*;
-
-
 public class ClickHouseScrollableResultSet extends ClickHouseResultSet {
     
     private List<ByteFragment[]> lines;

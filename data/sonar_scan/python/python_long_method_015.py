@@ -1,3 +1,4 @@
+class _Wrapper:
     def test_complex_examples(self):
         self.assertHTMLEqual(
             """<tr><th><label for="id_first_name">First name:</label></th>

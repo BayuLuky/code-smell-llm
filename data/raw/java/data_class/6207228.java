@@ -1,24 +1,3 @@
-/*
- * Copyright (c) 2012-2018 Red Hat, Inc.
- * This program and the accompanying materials are made
- * available under the terms of the Eclipse Public License 2.0
- * which is available at https://www.eclipse.org/legal/epl-2.0/
- *
- * SPDX-License-Identifier: EPL-2.0
- *
- * Contributors:
- *   Red Hat, Inc. - initial API and implementation
- */
-package org.eclipse.che.ide.api.editor.partition;
-
-import java.util.Collections;
-import java.util.List;
-import org.eclipse.che.ide.api.editor.document.DocumentHandle;
-import org.eclipse.che.ide.api.editor.events.DocumentChangedEvent;
-import org.eclipse.che.ide.api.editor.text.TypedRegion;
-import org.eclipse.che.ide.api.editor.text.TypedRegionImpl;
-
-/** A no-op partitioner which partitions the document in one single default type partititon. */
 public class ConstantPartitioner implements DocumentPartitioner {
 
   /** The list with a single content type, the default one. */
